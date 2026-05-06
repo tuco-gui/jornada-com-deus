@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Jornada com Deus</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main id="app" class="app-shell">
+      <section id="loginScreen" class="login-screen">
+        <div class="brand-panel">
+          <span class="brand-mark">JD</span>
+          <p class="eyebrow">Devocional infantil</p>
+          <h1>Jornada com Deus</h1>
+          <p class="intro">
+            Um caminho simples para começar hoje: manhã, versículo do almoço e noite,
+            com linguagem adaptada para idade, maturidade e tempo de caminhada na igreja.
+          </p>
+          <div class="age-map" aria-label="Mapa de fases por idade">
+            <span>2-3</span>
+            <span>4-6</span>
+            <span>6-10</span>
+            <span>10-12</span>
+            <span>13-15</span>
+          </div>
+        </div>
+
+        <form id="profileForm" class="profile-card">
+          <h2 id="profileTitle">Entrar na jornada</h2>
+          <div class="signup-only">
+            <label>
+            Nome da criança
+              <input id="childName" name="childName" type="text" autocomplete="given-name" required>
+            </label>
+            <label>
+              Idade
+              <input id="childAge" name="childAge" type="number" min="2" max="15" inputmode="numeric" required>
+            </label>
+            <label>
+              Tempo de igreja
+              <input id="churchYears" name="churchYears" type="number" min="0" max="15" inputmode="numeric" placeholder="0 se está começando" required>
+            </label>
+          </div>
+          <label>
+            Login
+            <input id="username" name="username" type="text" autocomplete="username" required>
+          </label>
+          <label>
+            Senha simples
+            <input id="password" name="password" type="password" autocomplete="new-password" minlength="3" required>
+          </label>
+          <button id="profileSubmit" type="submit" class="primary-action">Começar</button>
+          <button id="forgotButton" type="button" class="link-action hidden">Esqueci a senha</button>
+          <p id="formMessage" class="form-message" aria-live="polite"></p>
+          <p class="small-note">Os dados ficam só neste navegador. Para algo público com contas reais, use um backend depois.</p>
+        </form>
+      </section>
+
+      <section id="journeyScreen" class="journey-screen hidden">
+        <header class="topbar">
+          <div>
+            <p id="greeting" class="eyebrow"></p>
+            <h1 id="journeyTitle"></h1>
+          </div>
+          <div class="top-actions">
+            <button id="settingsButton" class="secondary-action compact-action" type="button">Configurar</button>
+            <button id="logoutButton" class="secondary-action compact-action" type="button">Sair</button>
+          </div>
+        </header>
+
+        <section class="status-strip" aria-label="Progresso">
+          <div>
+            <span class="status-label">Sequência</span>
+            <strong id="streakCount">0 dias</strong>
+          </div>
+          <div>
+            <span class="status-label">Pontos</span>
+            <strong id="xpCount">0 XP</strong>
+          </div>
+          <div>
+            <span class="status-label">Jornada</span>
+            <strong id="stageName"></strong>
+          </div>
+        </section>
+
+        <section class="path-panel">
+          <div class="path-header">
+            <div>
+              <p class="eyebrow">Hoje</p>
+              <h2 id="themeTitle"></h2>
+            </div>
+            <span id="motivationBadge" class="badge"></span>
+          </div>
+          <div id="pathSteps" class="path-steps"></div>
+        </section>
+
+        <section id="momentCard" class="moment-card" aria-live="polite"></section>
+      </section>
+
+      <section id="settingsModal" class="modal hidden" aria-hidden="true">
+        <form id="settingsForm" class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+          <div class="settings-head">
+            <div>
+              <p class="eyebrow">Minha conta</p>
+              <h2 id="settingsTitle">Configurações</h2>
+            </div>
+            <button id="closeSettingsButton" class="icon-button" type="button" title="Fechar" aria-label="Fechar">×</button>
+          </div>
+
+          <label class="avatar-picker">
+            <input id="avatarInput" type="file" accept="image/*">
+            <span class="avatar-frame">
+              <img id="avatarPreview" alt="">
+              <span id="avatarInitials"></span>
+            </span>
+            <span>Adicionar foto</span>
+          </label>
+
+          <div class="settings-grid">
+            <label>
+              Nome
+              <input id="settingsName" name="settingsName" type="text" required>
+            </label>
+            <label>
+              Apelido
+              <input id="settingsNickname" name="settingsNickname" type="text" placeholder="Como quer ser chamado">
+            </label>
+            <label>
+              Idade
+              <input id="settingsAge" name="settingsAge" type="number" min="2" max="15" inputmode="numeric" required>
+            </label>
+            <label>
+              Tempo de igreja
+              <input id="settingsChurchYears" name="settingsChurchYears" type="number" min="0" max="15" inputmode="numeric" required>
+            </label>
+            <label>
+              Login
+              <input id="settingsUsername" name="settingsUsername" type="text" required>
+            </label>
+            <label>
+              Nova senha
+              <input id="settingsPassword" name="settingsPassword" type="password" minlength="3" placeholder="Deixe vazio para manter">
+            </label>
+            <label class="full-row">
+              Palavra de recuperação
+              <input id="settingsRecovery" name="settingsRecovery" type="text" placeholder="Ex.: nome da escola, cor favorita">
+            </label>
+          </div>
+
+          <div class="actions-row">
+            <button class="primary-action fit-action" type="submit">Salvar</button>
+            <button id="cancelSettingsButton" class="secondary-action" type="button">Cancelar</button>
+          </div>
+          <p id="settingsMessage" class="form-message" aria-live="polite"></p>
+          <p class="small-note">Esta versão guarda tudo somente neste navegador. A foto também fica local.</p>
+        </form>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
